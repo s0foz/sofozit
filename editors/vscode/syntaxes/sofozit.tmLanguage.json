@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Sofozit",
+  "scopeName": "source.sofozit",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#builtins" },
+    { "include": "#operators" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.sofozit",
+          "match": "#.*$"
+        },
+        {
+          "name": "comment.line.double-slash.sofozit",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.sofozit",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.sofozit",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "numbers": {
+      "name": "constant.numeric.sofozit",
+      "match": "\\b(?:0[xX][0-9A-Fa-f]+|\\d+(?:\\.\\d+)?)\\b"
+    },
+    "keywords": {
+      "name": "keyword.control.sofozit",
+      "match": "\\b(fn|let|mut|if|else|while|for|in|return|struct|extern|const|use|true|false)\\b"
+    },
+    "types": {
+      "name": "support.type.sofozit",
+      "match": "\\b(i32|i64|f64|bool|str|void)\\b"
+    },
+    "builtins": {
+      "name": "support.function.builtin.sofozit",
+      "match": "\\b(print|println|sin|cos|sqrt|abs|exp|tanh|min|max|len)\\b"
+    },
+    "operators": {
+      "name": "keyword.operator.sofozit",
+      "match": "->|==|!=|<=|>=|&&|\\|\\||\\+=|-=|\\*=|/=|[-+*/%=<>!]"
+    },
+    "punctuation": {
+      "name": "punctuation.sofozit",
+      "match": "[{}()\\[\\]:;,]"
+    }
+  }
+}

@@ -1,34 +1,25 @@
-# Train y = weight*x + bias using a simple gradient-descent loop.
-# Kept scalar in v0.1; arrays and tensor libraries are on the roadmap.
+# Fit a line to data with the Sofozit AI library.
+# Run with: ./sof examples/ai.sof
+use "../libs/ai.sof";
+
 fn main() -> i32 {
-    let mut weight: f64 = 0.0;
-    let mut bias: f64 = 0.0;
-    let learning_rate: f64 = 0.01;
-    let mut step: i32 = 0;
+    let inputs: [f64; 8] = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0];
+    let targets: [f64; 8] = [3.0, 5.0, 7.0, 9.0, 11.0, 13.0, 15.0, 17.0];
 
-    while step < 1000 {
-        let mut grad_weight: f64 = 0.0;
-        let mut grad_bias: f64 = 0.0;
-        let mut sample: i32 = 0;
-
-        while sample < 10 {
-            let x: f64 = sample;
-            let target: f64 = 2.0 * x + 1.0;
-            let prediction: f64 = weight * x + bias;
-            let error: f64 = prediction - target;
-            grad_weight = grad_weight + error * x;
-            grad_bias = grad_bias + error;
-            sample = sample + 1;
-        }
-
-        weight = weight - learning_rate * grad_weight / 10.0;
-        bias = bias - learning_rate * grad_bias / 10.0;
-        step = step + 1;
-    }
-
+    let model: LinearModel = train(inputs, targets, 0.01, 2000);
     print("learned weight = ");
-    println(weight);
+    println(model.weight);
     print("learned bias = ");
-    println(bias);
+    println(model.bias);
+
+    let mut predictions: [f64; 8] = [0.0; 8];
+    for i in 0..len(inputs) {
+        predictions[i] = predict(model, inputs[i]);
+    }
+    print("mean squared error = ");
+    println(mean_squared_error(predictions, targets));
+
+    print("predict(10.0) = ");
+    println(predict(model, 10.0));
     return 0;
 }

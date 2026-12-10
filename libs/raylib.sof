@@ -1,0 +1,15 @@
+# Minimal raylib bindings for Sofozit (raylib 5.x C ABI).
+# Import with: use "../libs/raylib.sof";
+# Build with: ./sof build game.sof -o game -lraylib
+
+extern fn InitWindow(width: i32, height: i32, title: str) -> void;
+extern fn CloseWindow() -> void;
+extern fn WindowShouldClose() -> i32;
+extern fn IsKeyDown(key: i32) -> i32;
+extern fn BeginDrawing() -> void;
+extern fn EndDrawing() -> void;
+extern fn ClearBackground(color: i32) -> void;
+extern fn DrawRectangle(x: i32, y: i32, width: i32, height: i32, color: i32) -> void;
+extern fn DrawCircle(center_x: i32, center_y: i32, radius: f64, color: i32) -> void;
+extern fn DrawText(text: str, x: i32, y: i32, size: i32, color: i32) -> void;
+extern fn SetTargetFPS(fps: i32) -> void;

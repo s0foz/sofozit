@@ -1,21 +1,46 @@
-# A tiny fixed-step game simulation.
+# A small fixed-step 2D simulation with structs, arrays, and loops.
+# Run with: ./sof examples/game.sof
+struct Player {
+    x: f64,
+    y: f64,
+    vx: f64,
+}
+
+fn step(player: Player, dt: f64, dt2: f64) -> Player {
+    let mut next: Player = player;
+    next.x += next.vx * dt;
+    if next.x > 1.0 {
+        next.x = 1.0;
+        next.vx = -next.vx;
+    } else {
+        if next.x < 0.0 {
+            next.x = 0.0;
+            next.vx = -next.vx;
+        }
+    }
+    next.y += dt2;
+    return next;
+}
+
 fn main() -> i32 {
-    let mut x: f64 = 0.0;
-    let mut velocity: f64 = 4.0;
-    let dt: f64 = 0.016;
+    let mut player: Player = Player(0.0, 0.0, 1.5);
+    let mut history: [f64; 5] = [0.0; 5];
     let mut frame: i32 = 0;
 
-    while frame < 5 {
-        x = x + velocity * dt;
-        if x > 0.25 {
-            velocity = -velocity;
-        } else {
-            if x < 0.0 {
-                velocity = -velocity;
-            }
-        }
-        println(x);
-        frame = frame + 1;
+    for frame in 0..5 {
+        player = step(player, 0.2, 0.01);
+        history[frame] = player.x;
+        print("frame ");
+        print(frame);
+        print(": x=");
+        println(player.x);
     }
+
+    print("history: ");
+    for i in 0..len(history) {
+        print(history[i]);
+        print(" ");
+    }
+    println(0);
     return 0;
 }

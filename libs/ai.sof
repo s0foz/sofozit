@@ -1,0 +1,75 @@
+# Sofozit AI math library, v0.1.
+# Import from another .sof file with: use "../libs/ai.sof";
+# Vectors are fixed-size arrays of 8 f64 values. Change the size here to
+# retarget the whole library; the compiler checks every index and type.
+
+struct LinearModel {
+    weight: f64,
+    bias: f64,
+}
+
+fn dot(a: [f64; 8], b: [f64; 8]) -> f64 {
+    let mut total: f64 = 0.0;
+    for i in 0..len(a) {
+        total += a[i] * b[i];
+    }
+    return total;
+}
+
+fn add(a: [f64; 8], b: [f64; 8]) -> [f64; 8] {
+    return [
+        a[0] + b[0], a[1] + b[1], a[2] + b[2], a[3] + b[3],
+        a[4] + b[4], a[5] + b[5], a[6] + b[6], a[7] + b[7],
+    ];
+}
+
+fn scale(values: [f64; 8], factor: f64) -> [f64; 8] {
+    return [
+        values[0] * factor, values[1] * factor, values[2] * factor, values[3] * factor,
+        values[4] * factor, values[5] * factor, values[6] * factor, values[7] * factor,
+    ];
+}
+
+fn mean(values: [f64; 8]) -> f64 {
+    return dot(values, [1.0; 8]) / 8.0;
+}
+
+fn sigmoid(x: f64) -> f64 {
+    return 1.0 / (1.0 + exp(-x));
+}
+
+fn relu(x: f64) -> f64 {
+    if x < 0.0 {
+        return 0.0;
+    }
+    return x;
+}
+
+fn mean_squared_error(predictions: [f64; 8], targets: [f64; 8]) -> f64 {
+    let mut total: f64 = 0.0;
+    for i in 0..len(predictions) {
+        let error: f64 = predictions[i] - targets[i];
+        total += error * error;
+    }
+    return total / 8.0;
+}
+
+fn predict(model: LinearModel, x: f64) -> f64 {
+    return model.weight * x + model.bias;
+}
+
+fn train(inputs: [f64; 8], targets: [f64; 8], learning_rate: f64, steps: i32) -> LinearModel {
+    let mut model: LinearModel = LinearModel(0.0, 0.0);
+    for step in 0..steps {
+        let mut grad_weight: f64 = 0.0;
+        let mut grad_bias: f64 = 0.0;
+        for i in 0..len(inputs) {
+            let error: f64 = predict(model, inputs[i]) - targets[i];
+            grad_weight += error * inputs[i];
+            grad_bias += error;
+        }
+        model.weight = model.weight - learning_rate * grad_weight / 8.0;
+        model.bias = model.bias - learning_rate * grad_bias / 8.0;
+    }
+    return model;
+}

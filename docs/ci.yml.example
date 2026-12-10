@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install clang
+        run: sudo apt-get update && sudo apt-get install -y clang
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+  build-examples:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install clang
+        run: sudo apt-get update && sudo apt-get install -y clang
+      - name: Build game example
+        run: python3 sofozit.py build examples/game.sof -o /tmp/game
+      - name: Build ai example
+        run: python3 sofozit.py build examples/ai.sof -o /tmp/ai
+      - name: Emit raylib example IR
+        run: python3 sofozit.py emit-llvm examples/raylib_game.sof > /tmp/raylib_game.ll
+      - name: Run the examples
+        run: |
+          /tmp/game
+          /tmp/ai

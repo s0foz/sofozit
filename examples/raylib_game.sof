@@ -1,0 +1,37 @@
+# A windowed game using raylib through Sofozit's extern functions.
+# Requires raylib (and its C headers are not needed; only the library).
+# Build with: ./sof build examples/raylib_game.sof -o raylib_game -lraylib
+use "../libs/raylib.sof";
+
+const KEY_A: i32 = 65;
+const KEY_D: i32 = 68;
+
+fn main() -> i32 {
+    InitWindow(800, 450, "Sofozit + raylib");
+    SetTargetFPS(60);
+    let mut x: i32 = 400;
+
+    while WindowShouldClose() == 0 {
+        if IsKeyDown(KEY_A) == 1 {
+            x -= 4;
+        }
+        if IsKeyDown(KEY_D) == 1 {
+            x += 4;
+        }
+        if x < 20 {
+            x = 20;
+        }
+        if x > 780 {
+            x = 780;
+        }
+
+        BeginDrawing();
+        ClearBackground(0x181818FF);
+        DrawCircle(x, 260, 40.0, 0x00D8FFFF);
+        DrawText("Move with A / D", 20, 20, 24, 0xFFFFFFFF);
+        EndDrawing();
+    }
+
+    CloseWindow();
+    return 0;
+}

@@ -1,0 +1,35 @@
+{
+  "name": "sofozit-language",
+  "displayName": "Sofozit Language",
+  "description": "Language support for the Sofozit programming language",
+  "version": "0.2.0",
+  "publisher": "sofozit",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "sofozit",
+        "aliases": [
+          "Sofozit",
+          "sofozit"
+        ],
+        "extensions": [
+          ".sof"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "sofozit",
+        "scopeName": "source.sofozit",
+        "path": "./syntaxes/sofozit.tmLanguage.json"
+      }
+    ]
+  }
+}
