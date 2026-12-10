@@ -1,0 +1,3 @@
+#!/bin/sh
+# Backward-compatible direct compiler command for .sof source files.
+exec python3 "$(dirname "$0")/sofozit.py" compile "$@"

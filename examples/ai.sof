@@ -1,0 +1,34 @@
+# Train y = weight*x + bias using a simple gradient-descent loop.
+# Kept scalar in v0.1; arrays and tensor libraries are on the roadmap.
+fn main() -> i32 {
+    let mut weight: f64 = 0.0;
+    let mut bias: f64 = 0.0;
+    let learning_rate: f64 = 0.01;
+    let mut step: i32 = 0;
+
+    while step < 1000 {
+        let mut grad_weight: f64 = 0.0;
+        let mut grad_bias: f64 = 0.0;
+        let mut sample: i32 = 0;
+
+        while sample < 10 {
+            let x: f64 = sample;
+            let target: f64 = 2.0 * x + 1.0;
+            let prediction: f64 = weight * x + bias;
+            let error: f64 = prediction - target;
+            grad_weight = grad_weight + error * x;
+            grad_bias = grad_bias + error;
+            sample = sample + 1;
+        }
+
+        weight = weight - learning_rate * grad_weight / 10.0;
+        bias = bias - learning_rate * grad_bias / 10.0;
+        step = step + 1;
+    }
+
+    print("learned weight = ");
+    println(weight);
+    print("learned bias = ");
+    println(bias);
+    return 0;
+}

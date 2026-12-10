@@ -1,0 +1,21 @@
+# A tiny fixed-step game simulation.
+fn main() -> i32 {
+    let mut x: f64 = 0.0;
+    let mut velocity: f64 = 4.0;
+    let dt: f64 = 0.016;
+    let mut frame: i32 = 0;
+
+    while frame < 5 {
+        x = x + velocity * dt;
+        if x > 0.25 {
+            velocity = -velocity;
+        } else {
+            if x < 0.0 {
+                velocity = -velocity;
+            }
+        }
+        println(x);
+        frame = frame + 1;
+    }
+    return 0;
+}

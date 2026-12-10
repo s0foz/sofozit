@@ -1,0 +1,11 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Sofozit generated output
+*.ll
+/examples/game
+/examples/ai
+
+# macOS
+.DS_Store

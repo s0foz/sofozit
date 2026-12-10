@@ -1,0 +1,13 @@
+#!/bin/sh
+# Run a source file directly, or forward compiler subcommands such as build.
+case "${1-}" in
+  build|compile|run|emit-llvm|--help|-h)
+    exec python3 "$(dirname "$0")/sofozit.py" "$@"
+    ;;
+  "")
+    exec python3 "$(dirname "$0")/sofozit.py" --help
+    ;;
+  *)
+    exec python3 "$(dirname "$0")/sofozit.py" run "$@"
+    ;;
+esac
